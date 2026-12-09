@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EGMotors — Preventa Diagnóstico ICOM NEXT WiFi + SSD (2005–2023)</title>
+  <title>Preventa BMW ICOM NEXT WiFi | EGMotors Chile</title>
+  <meta name="description" content="Preventa oficial en Chile de BMW ICOM NEXT WiFi (Placa A+) y SSD ISTA+/ISTA-P por EGMOTORS SpA. Revisión en mano antes del despacho y garantía de devolución del 100% de la reserva." />
   <style>
     :root {
-      --bg: #080b10;
-      --bg-card: #10151f;
-      --bg-card-2: #151c29;
-      --text: #f3f6fb;
-      --muted: #a4b1c6;
-      --line: rgba(255, 255, 255, 0.12);
-      --accent: #e11d48;
-      --accent-2: #38bdf8;
-      --ok: #22c55e;
-      --warn: #f59e0b;
+      --bg-dark: #0b0d10;
+      --bg-card: #14181f;
+      --bg-card-hover: #1a2029;
+      --border-color: #272e3a;
+      --red-primary: #e11d2a;
+      --red-dark: #b91520;
+      --silver-light: #e5e7eb;
+      --silver-muted: #9ca3af;
+      --white: #ffffff;
+      --green-ok: #16a34a;
     }
 
     * {
@@ -24,1381 +25,611 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 36px 36px;
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--silver-light);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 1120px;
+      width: 100%;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 18px;
     }
 
+    /* Header & Logo */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(8, 11, 16, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 68px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      font-size: 1.1rem;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--accent), #9f1239);
-      font-weight: 900;
-      font-size: 0.9rem;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 62px 0 54px;
-      border-bottom: 1px solid var(--line);
-      min-height: 440px;
-    }
-
-    .hero-bmw-bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.72;
-    }
-
-    .hero-bmw-bg svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 74% 48%, rgba(56, 189, 248, 0.18), transparent 45%),
-        radial-gradient(circle at 18% 22%, rgba(225, 29, 72, 0.18), transparent 45%),
-        linear-gradient(90deg, rgba(8, 11, 16, 0.92) 0%, rgba(8, 11, 16, 0.66) 55%, rgba(8, 11, 16, 0.86) 100%);
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 760px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.36);
-      color: #bae6fd;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      font-size: clamp(1.95rem, 4vw, 3rem);
-      line-height: 1.14;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-    }
-
-    h1 span {
-      color: var(--accent-2);
-    }
-
-    .hero-sub {
-      color: #dbe4f2;
-      font-size: 1.04rem;
-      margin-bottom: 24px;
-      max-width: 64ch;
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 26px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 20px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.99);
-    }
-
-    .btn-secondary {
-      background: rgba(16, 23, 36, 0.95);
-      color: var(--text);
-      border-color: rgba(56, 189, 248, 0.55);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(56, 189, 248, 0.2);
-      border-color: var(--accent-2);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #be123c);
-      color: #fff;
-      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.32);
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.08);
-    }
-
-    .btn-whatsapp {
-      background: #16a34a;
-      color: #fff;
-    }
-
-    .btn-whatsapp:hover {
-      background: #15803d;
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--muted);
-      border-color: var(--line);
-    }
-
-    .btn-ghost:hover {
-      color: var(--text);
-      border-color: rgba(255, 255, 255, 0.3);
-    }
-
-    .hero-highlights {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .mini-stat {
-      background: rgba(16, 21, 31, 0.9);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-
-    .mini-stat strong {
-      display: block;
-      font-size: 0.92rem;
-      color: var(--text);
-    }
-
-    .mini-stat span {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    section {
-      padding: 52px 0;
-      border-bottom: 1px solid var(--line);
-      scroll-margin-top: 76px;
-    }
-
-    .section-highlight {
-      box-shadow: inset 0 0 0 2px rgba(56, 189, 248, 0.45);
-      background: rgba(56, 189, 248, 0.04);
-      transition: box-shadow 0.35s ease, background 0.35s ease;
-    }
-
-    .section-head {
-      margin-bottom: 24px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.45rem, 2.8vw, 2rem);
-      margin-bottom: 6px;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      max-width: 68ch;
-    }
-
-    .plans-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .plan-card {
-      position: relative;
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      overflow: hidden;
-    }
-
-    .plan-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      opacity: 0.75;
-    }
-
-    .plan-card.featured {
-      border-color: rgba(56, 189, 248, 0.5);
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), var(--bg-card));
-    }
-
-    .plan-badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent-2);
-      margin-bottom: 6px;
-    }
-
-    .plan-title {
-      font-size: 1.18rem;
-      margin-bottom: 8px;
-    }
-
-    .price {
-      font-size: 1.65rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .abono-note {
-      font-size: 0.86rem;
-      color: #86efac;
-      margin-bottom: 12px;
-    }
-
-    .plan-features {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .plan-features li::before {
-      content: "✓ ";
-      color: var(--accent-2);
-      font-weight: 700;
-    }
-
-    .compat-box {
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 24px;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .compat-list {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      font-size: 0.93rem;
-      color: var(--text);
-    }
-
-    .compat-list li {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--bg-card-2);
-      border: 1px solid var(--line);
-    }
-
-    .compat-list strong {
-      color: var(--accent-2);
-    }
-
-    .series-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .tag {
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--line);
-      font-size: 0.84rem;
-      color: var(--text);
-    }
-
-    .year-list-box {
-      margin-top: 20px;
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 22px 24px;
-    }
-
-    .year-list-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .year-list-head h3 {
-      font-size: 1.1rem;
-      color: var(--text);
-    }
-
-    .year-list-head span {
-      font-size: 0.84rem;
-      color: var(--accent-2);
-      font-weight: 600;
-    }
-
-    .year-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .year-card {
-      background: var(--bg-card-2);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-
-    .year-range {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--accent-2);
-      margin-bottom: 6px;
-      letter-spacing: 0.02em;
-    }
-
-    .year-card p {
-      font-size: 0.89rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .year-card strong {
-      color: var(--text);
-    }
-
-    /* Tabla Beneficios (Pros y Contras) */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-    }
-
-    .cb-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 680px;
-      text-align: left;
-      font-size: 0.93rem;
-    }
-
-    .cb-table th,
-    .cb-table td {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-    }
-
-    .cb-table th {
-      background: var(--bg-card-2);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .cb-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .pro-pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: rgba(34, 197, 94, 0.14);
-      color: #86efac;
-      margin-bottom: 4px;
-    }
-
-    .con-pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: rgba(245, 158, 11, 0.14);
-      color: #fcd34d;
-      margin-bottom: 4px;
-    }
-
-    .reserva-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 24px;
-    }
-
-    .panel h3 {
-      font-size: 1.15rem;
-      margin-bottom: 14px;
-    }
-
-    .field {
-      margin-bottom: 14px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--bg-card-2);
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--accent-2);
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .form-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    .bank-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 12px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      font-size: 0.9rem;
-    }
-
-    .bank-box p {
-      margin-bottom: 4px;
-    }
-
-    .bank-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    .voucher-output {
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 12px;
-      background: var(--bg-card-2);
-      border: 1px dashed rgba(255, 255, 255, 0.24);
-      font-size: 0.9rem;
-      white-space: pre-line;
-    }
-
-    .faq-grid {
-      display: grid;
-      gap: 12px;
-    }
-
-    .faq-card {
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 18px 20px;
-    }
-
-    .faq-card h3 {
-      font-size: 1.02rem;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .faq-card p {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .faq-reqs {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px 16px;
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .faq-reqs li {
-      padding: 8px 12px;
-      border-radius: 8px;
-      background: var(--bg-card-2);
-      border: 1px solid var(--line);
-    }
-
-    .faq-reqs strong {
-      color: var(--accent-2);
-    }
-
-    footer {
-      padding: 28px 0;
-      color: var(--muted);
-      font-size: 0.88rem;
+      background: linear-gradient(180deg, #12161d 0%, #0b0d10 100%);
+      border-bottom: 1px solid var(--border-color);
+      padding: 24px 0 28px;
       text-align: center;
     }
 
-    /* Modal / Tarjeta emergente Compatibilidad */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: rgba(3, 6, 12, 0.86);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
+    .logo-wrap {
+      display: flex;
       justify-content: center;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .logo-wrap img {
+      max-width: 310px;
+      width: 82%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.75));
+    }
+
+    .badge-preventa {
+      display: inline-block;
+      background: rgba(225, 29, 42, 0.16);
+      color: #ff4d58;
+      border: 1px solid rgba(225, 29, 42, 0.45);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 4vw, 2.45rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    h1 span {
+      color: var(--red-primary);
+    }
+
+    .hero-subtitle {
+      max-width: 720px;
+      margin: 0 auto 20px;
+      color: var(--silver-muted);
+      font-size: 1rem;
+    }
+
+    .trust-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .trust-pill {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: var(--silver-light);
+    }
+
+    .trust-pill strong {
+      color: var(--white);
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: var(--silver-muted);
+      font-size: 0.95rem;
+      max-width: 680px;
+      margin: 0 auto 26px;
+    }
+
+    /* Pricing Grid (2 Options) */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .plan-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .plan-card.featured {
+      border: 2px solid var(--red-primary);
+      background: linear-gradient(180deg, #1b1519 0%, #14181f 100%);
+    }
+
+    .ribbon {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background-color: var(--red-primary);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .plan-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .plan-tag {
+      font-size: 0.85rem;
+      color: var(--silver-muted);
+      margin-bottom: 16px;
+    }
+
+    .price-box {
+      background-color: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .price-total {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .price-total small {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--silver-muted);
+    }
+
+    .price-split {
+      margin-top: 6px;
+      font-size: 0.86rem;
+      color: #fca5a5;
+      font-weight: 600;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 22px;
+    }
+
+    .feature-list li {
+      font-size: 0.92rem;
+      padding: 6px 0 6px 22px;
+      position: relative;
+      color: var(--silver-light);
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--red-primary);
+      font-weight: 800;
+    }
+
+    .btn-select {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--red-primary);
+      background-color: transparent;
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .plan-card.featured .btn-select,
+    .btn-select:hover {
+      background-color: var(--red-primary);
+    }
+
+    /* Info & Guarantee Boxes */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .info-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
       padding: 18px;
     }
 
-    .modal-backdrop.is-open {
-      display: flex;
+    .info-card h3 {
+      color: var(--white);
+      font-size: 1.02rem;
+      margin-bottom: 8px;
     }
 
-    .modal-card {
-      width: 100%;
-      max-width: 680px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--bg-card);
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    .info-card p {
+      font-size: 0.9rem;
+      color: var(--silver-muted);
     }
 
-    .modal-top {
+    /* Reservation Form */
+    .form-wrapper {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 26px 20px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .bank-box {
+      background-color: #0e1116;
+      border: 1px solid #2e3746;
+      border-left: 4px solid var(--red-primary);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 22px;
+      font-size: 0.9rem;
+    }
+
+    .bank-box h4 {
+      color: var(--white);
+      margin-bottom: 8px;
+      font-size: 0.98rem;
+    }
+
+    .bank-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 4px 0;
+      border-bottom: 1px dashed #232934;
     }
 
-    .modal-top h3 {
-      font-size: 1.2rem;
+    .bank-row:last-of-type {
+      border-bottom: none;
     }
 
-    .close-btn {
-      background: var(--bg-card-2);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 6px 12px;
+    .btn-copy {
+      margin-top: 10px;
+      background-color: #222834;
+      color: var(--white);
+      border: 1px solid #384152;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
+    }
+
+    .btn-copy:hover {
+      background-color: #2d3545;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 14px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--silver-light);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      background-color: #0d1015;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 11px 12px;
+      color: var(--white);
+      font-size: 0.95rem;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--red-primary);
+    }
+
+    .flow-note {
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: var(--silver-muted);
+      margin-bottom: 18px;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background-color: var(--green-ok);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 15px 18px;
+      font-size: 1rem;
       font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
     }
 
-    @media (max-width: 900px) {
-      .plans-grid,
-      .compat-box,
-      .year-grid,
-      .reserva-grid,
-      .faq-reqs {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-highlights {
-        grid-template-columns: 1fr;
-      }
+    .btn-whatsapp:hover {
+      opacity: 0.92;
     }
 
-    @media (max-width: 560px) {
-      .form-row-2 {
-        grid-template-columns: 1fr;
-      }
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 24px 0 34px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--silver-muted);
+    }
 
-      .hero-actions .btn {
-        width: 100%;
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="container nav">
-      <a href="#top" class="brand">
-        <span class="brand-mark">EG</span>
-        <span>EGMotors</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#modalidades">Modalidades</a>
-        <a href="#compatibilidad">Compatibilidad</a>
-        <a href="#beneficios">Beneficios</a>
-        <a href="#reserva">Reservar cupo</a>
-        <a href="#faq">Preguntas</a>
-      </nav>
+    <div class="container">
+      <div class="logo-wrap">
+        <img
+          src="logo-egmotors.png"
+          alt="EG Motors - Taller Mecánico Automotriz"
+          onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';"
+        />
+        <div id="logo-fallback" style="display:none; font-size:1.8rem; font-weight:900; letter-spacing:0.04em; color:#fff;">
+          EG<span style="color:#e11d2a;">MOTORS</span>
+        </div>
+      </div>
+
+      <span class="badge-preventa">Preventa Oficial Chile · Cupos Limitados</span>
+      <h1>Interfaz de Diagnóstico <span>BMW ICOM NEXT WiFi</span></h1>
+      <p class="hero-subtitle">
+        Hardware versión Placa A+ para diagnóstico, codificación y programación profesional BMW / MINI (cobertura 2005–2023). Verificación física en banco en Santiago antes del despacho a todo Chile.
+      </p>
+
+      <div class="trust-bar">
+        <div class="trust-pill"><strong>Reserva:</strong> $150.000 CLP</div>
+        <div class="trust-pill"><strong>Revisión en mano</strong> antes de despachar</div>
+        <div class="trust-pill"><strong>Garantía 100%:</strong> devolución íntegra si falla en prueba</div>
+      </div>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="hero-bmw-bg" aria-hidden="true">
-        <svg viewBox="0 0 1440 620" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="carBodyGrad" x1="200" y1="220" x2="1220" y2="440" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#182438" stop-opacity="0.95" />
-              <stop offset="55%" stop-color="#0f1726" stop-opacity="0.9" />
-              <stop offset="100%" stop-color="#1b2a42" stop-opacity="0.95" />
-            </linearGradient>
-            <linearGradient id="headlightGlow" x1="1100" y1="320" x2="1230" y2="355" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95" />
-              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.1" />
-            </linearGradient>
-          </defs>
+  <section id="modalidades">
+    <div class="container">
+      <h2 class="section-title">Modalidades de Preventa Disponibles</h2>
+      <p class="section-desc">
+        El software SSD no se comercializa por separado. El cabezal ICOM NEXT opera exclusivamente con el entorno de software configurado en disco SSD (ISTA+ / ISTA-P, cobertura 2005–2023).
+      </p>
 
-          <ellipse cx="720" cy="488" rx="560" ry="44" fill="rgba(56,189,248,0.16)" />
-          <line x1="80" y1="455" x2="1360" y2="455" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
-
-          <path d="M180 422 C225 325, 355 278, 520 258 L770 236 C935 225, 1095 268, 1215 352 L1242 422 L1095 438 C1070 370, 990 360, 945 438 L455 438 C425 370, 340 370, 310 438 L195 438 Z"
-                fill="url(#carBodyGrad)" stroke="rgba(226,238,255,0.55)" stroke-width="3.2" />
-
-          <path d="M475 266 L615 202 L855 202 L995 262 L955 282 L840 222 L625 222 L515 280 Z"
-                fill="rgba(56,189,248,0.14)" stroke="rgba(186,230,253,0.65)" stroke-width="2.4" />
-
-          <rect x="1145" y="302" width="24" height="36" rx="6" stroke="rgba(255,255,255,0.65)" stroke-width="2.2" fill="rgba(56,189,248,0.16)" />
-          <rect x="1175" y="305" width="24" height="36" rx="6" stroke="rgba(255,255,255,0.65)" stroke-width="2.2" fill="rgba(56,189,248,0.16)" />
-
-          <path d="M1115 326 L1205 344 L1192 372 L1106 350 Z"
-                fill="url(#headlightGlow)" stroke="#7dd3fc" stroke-width="2.6" />
-          <polygon points="1205,344 1420,310 1420,395 1192,372" fill="rgba(56,189,248,0.09)" />
-
-          <path d="M198 332 L282 344 L272 372 L192 358 Z"
-                fill="rgba(225,29,72,0.35)" stroke="#fb7185" stroke-width="2.5" />
-
-          <circle cx="1025" cy="426" r="68" fill="#070a10" stroke="rgba(255,255,255,0.55)" stroke-width="3.5" />
-          <circle cx="1025" cy="426" r="44" fill="none" stroke="rgba(56,189,248,0.6)" stroke-width="2.2" />
-          <circle cx="1025" cy="426" r="14" fill="rgba(56,189,248,0.25)" />
-
-          <circle cx="385" cy="426" r="68" fill="#070a10" stroke="rgba(255,255,255,0.55)" stroke-width="3.5" />
-          <circle cx="385" cy="426" r="44" fill="none" stroke="rgba(56,189,248,0.6)" stroke-width="2.2" />
-          <circle cx="385" cy="426" r="14" fill="rgba(56,189,248,0.25)" />
-
-          <line x1="90" y1="286" x2="310" y2="286" stroke="rgba(56,189,248,0.38)" stroke-width="2.2" />
-          <line x1="130" y1="310" x2="275" y2="310" stroke="rgba(225,29,72,0.38)" stroke-width="2.2" />
-        </svg>
-      </div>
-      <div class="hero-overlay" aria-hidden="true"></div>
-
-      <div class="container hero-content">
-        <div class="pill">Preventa Activa · EGMotors · Despachos a todo Chile</div>
-        <h1>Diagnóstico automotriz <span>ICOM NEXT WiFi + SSD</span> en preventa</h1>
-        <p class="hero-sub">
-          Asegura tu cupo para el kit de diagnóstico avanzado compatible con vehículos de plataforma 2005–2023.
-          Funciona solo y exclusivamente con el software del SSD; el despacho se coordina una vez que el equipo esté en mi poder y verificado, con envíos a todo Chile.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#compatibilidad" id="btnCompatHero" class="btn btn-secondary">
-            Ver compatibilidad
-          </a>
-          <a href="#reserva" id="btnReservarHero" class="btn btn-primary">
-            Reservar cupo
-          </a>
-        </div>
-
-        <div class="hero-highlights">
-          <div class="mini-stat">
-            <strong>Revisión previa en mano</strong>
-            <span>Se despacha tras verificar el equipo</span>
-          </div>
-          <div class="mini-stat">
-            <strong>Envíos a todo Chile</strong>
-            <span>Retiro o despacho a regiones</span>
-          </div>
-          <div class="mini-stat">
-            <strong>Abono desde $150.000</strong>
-            <span>Cupo asegurado con transferencia</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="modalidades">
-      <div class="container">
-        <div class="section-head">
-          <h2>Modalidades disponibles</h2>
-          <p>Selecciona el formato que necesitas. El escáner funciona solo y exclusivamente con el software incluido en el SSD.</p>
-        </div>
-
-        <div class="plans-grid">
-          <article class="plan-card featured">
-            <div>
-              <span class="plan-badge">Más solicitado</span>
-              <h3 class="plan-title">Kit Completo (ICOM NEXT + SSD)</h3>
-              <div class="price">$690.000 CLP</div>
-              <div class="abono-note">Abono reserva: $150.000 CLP</div>
-              <ul class="plan-features">
-                <li>Cabezal de diagnóstico ICOM NEXT WiFi / LAN</li>
-                <li>Unidad SSD configurada (uso exclusivo con este software)</li>
-                <li>Verificación previa al tener el equipo en mi poder</li>
-                <li>Despacho a todo Chile</li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn-primary" data-plan="Kit Completo">
-              Seleccionar Kit Completo
-            </button>
-          </article>
-
-          <article class="plan-card">
-            <div>
-              <span class="plan-badge">Interfaz</span>
-              <h3 class="plan-title">Solo Hardware ICOM NEXT</h3>
-              <div class="price">$490.000 CLP</div>
-              <div class="abono-note">Abono reserva: $150.000 CLP</div>
-              <ul class="plan-features">
-                <li>Interfaz ICOM NEXT con soporte Ethernet y WiFi</li>
-                <li>Opera solo y exclusivamente con el software del SSD</li>
-                <li>Revisión física y de enlace previa al despacho</li>
-                <li>Despacho a todo Chile</li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn-ghost" data-plan="Solo Hardware">
-              Seleccionar Solo Hardware
-            </button>
-          </article>
-
-          <article class="plan-card">
-            <div>
-              <span class="plan-badge">Software</span>
-              <h3 class="plan-title">Solo SSD Diagnóstico</h3>
-              <div class="price">$100.000 CLP</div>
-              <div class="abono-note">Abono reserva: $150.000 CLP (o pago total)</div>
-              <ul class="plan-features">
-                <li>Disco SSD con entorno de diagnóstico configurado</li>
-                <li>Ahorro de tiempo frente a descargas e instalaciones libres</li>
-                <li>Comprobación de unidad antes de despachar</li>
-                <li>Despacho a todo Chile</li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn-ghost" data-plan="Solo SSD">
-              Seleccionar Solo SSD
-            </button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="compatibilidad">
-      <div class="container">
-        <div class="section-head">
-          <h2>Compatibilidad y funciones del escáner</h2>
-          <p>Listado de compatibilidad, condición de software y capacidades principales del equipo de diagnóstico.</p>
-        </div>
-
-        <div class="compat-box">
+      <div class="pricing-grid">
+        <!-- Opción 1: Escáner + Software -->
+        <div class="plan-card featured">
+          <span class="ribbon">Recomendado · Listo para usar</span>
           <div>
-            <h3 style="margin-bottom: 10px;">Alcance de modelos, regiones y software</h3>
-            <p style="color: var(--muted); font-size: 0.94rem;">
-              Compatible con modelos de <strong>2005 a 2023 en todas las regiones</strong>, admitiendo conexión tanto por cable Ethernet como por Wi-Fi. Funciona <strong>solo y exclusivamente con el software del SSD</strong>; no me responsabilizo ni cubre garantía por utilizar otra versión de software.
-            </p>
-            <div class="series-tags" aria-label="Compatibilidad y características">
-              <span class="tag">Modelos 2005 – 2023</span>
-              <span class="tag">Todas las regiones</span>
-              <span class="tag">Conexión Ethernet</span>
-              <span class="tag">Conexión Wi-Fi</span>
-              <span class="tag">Solo software del SSD</span>
-              <span class="tag">Diagnóstico integral y ECU</span>
+            <div class="plan-name">Escáner ICOM NEXT + Software</div>
+            <div class="plan-tag">Kit completo hardware WiFi Placa A+ y disco SSD configurado</div>
+            <div class="price-box">
+              <div class="price-total">$690.000 <small>CLP</small></div>
+              <div class="price-split">Abono reserva: $150.000 CLP · Saldo contra revisión: $540.000 CLP</div>
             </div>
-          </div>
-
-          <ul class="compat-list">
-            <li><strong>Compatibilidad transfronteriza:</strong> Compatible con modelos de 2005 a 2023 en todas las regiones.</li>
-            <li><strong>Uso exclusivo con software del SSD:</strong> El escáner funciona solo y exclusivamente con el software del SSD; no me responsabilizo ni cubre garantía por utilizar otra versión de software.</li>
-            <li><strong>Diagnóstico integral:</strong> Ofrece diagnósticos completos del sistema, incluyendo programación y codificación de la ECU.</li>
-            <li><strong>Funciones avanzadas y conectividad:</strong> Incluye reinicio de airbag, EPB, SAS, BMS, TMPS, DPF y conexión por cable Ethernet o Wi-Fi.</li>
-          </ul>
-        </div>
-
-        <div class="year-list-box" aria-label="Listado de vehículos compatibles por año hasta 2023">
-          <div class="year-list-head">
-            <h3>Modelos compatibles por año (software hasta 2023)</h3>
-            <span>Cobertura de base de datos: 2005 – 2023</span>
-          </div>
-
-          <div class="year-grid">
-            <div class="year-card">
-              <span class="year-range">2005 – 2013 (Chasis E)</span>
-              <p>
-                <strong>Sedán, coupé, touring y descapotables:</strong> Serie 3 (E90/E91/E92/E93, 2005–2013), Serie 5 (E60/E61, hasta 2010), además de carrocerías E de la década (Serie 1, Serie 6, Serie 7 y SUV X) según año de fabricación.
-              </p>
-            </div>
-
-            <div class="year-card">
-              <span class="year-range">2010 – 2020 (Chasis F)</span>
-              <p>
-                <strong>Generación F:</strong> Serie 3 (F30/F31, 2012–2019), Serie 3 Gran Turismo (F34, 2013–2020), Serie 5 (F10/F11, 2010–2017) y modelos de plataforma F cubiertos dentro de este rango de años.
-              </p>
-            </div>
-
-            <div class="year-card">
-              <span class="year-range">2017 – 2023 (Chasis G y eléctricos hasta 2023)</span>
-              <p>
-                <strong>Generación G y eléctricos compatibles:</strong> Serie 5 (G30/G31, 2017–2023), Serie 3 (G20/G21, desde 2019 hasta 2023) y modelos G / eléctricos de la línea cubiertos por el software del SSD hasta el año 2023 (modelos posteriores a 2023 no están garantizados).
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="beneficios">
-      <div class="container">
-        <div class="section-head">
-          <h2>Beneficios</h2>
-          <p>Evaluación práctica antes de decidir entre reservar en preventa o resolver por tu cuenta.</p>
-        </div>
-
-        <div class="table-wrap">
-          <table class="cb-table">
-            <thead>
-              <tr>
-                <th style="width: 22%;">Aspecto</th>
-                <th style="width: 40%;">Pro / Beneficio</th>
-                <th style="width: 38%;">Contra / Consideración</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Tiempo y puesta en marcha</strong></td>
-                <td>
-                  <span class="pro-pill">PRO</span><br />
-                  No perder tiempo en buscar el software ni lidiar con archivos incompletos o instalaciones largas.
-                </td>
-                <td>
-                  <span class="con-pill">CONTRA</span><br />
-                  El software también puede encontrarse gratis en internet si estás dispuesto a dedicar horas a buscar y configurar.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Riesgo de equipo defectuoso</strong></td>
-                <td>
-                  <span class="pro-pill">PRO</span><br />
-                  No correr el riesgo de comprar un escáner que no funcione sin revisión previa; se verifica al tenerlo en mano antes de despachar.
-                </td>
-                <td>
-                  <span class="con-pill">CONTRA</span><br />
-                  Al tratarse de preventa, el despacho se coordina recién después de recibir y comprobar el equipo.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Capacidades y uso del software</strong></td>
-                <td>
-                  <span class="pro-pill">PRO</span><br />
-                  Diagnóstico integral, programación/codificación ECU, reinicios (airbag, EPB, SAS, BMS, TMPS, DPF) y conexión Ethernet o Wi-Fi (2005–2023).
-                </td>
-                <td>
-                  <span class="con-pill">CONTRA</span><br />
-                  Funciona solo y exclusivamente con el software del SSD; no hay responsabilidad ni garantía al usar otra versión de software.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="reserva">
-      <div class="container">
-        <div class="section-head">
-          <h2>Generar pre-reserva</h2>
-          <p>Completa tus datos para generar tu código de cupo y enviar el comprobante de transferencia por WhatsApp.</p>
-        </div>
-
-        <div class="reserva-grid">
-          <form class="panel" id="reservaForm">
-            <h3>Datos de reserva</h3>
-
-            <div class="field">
-              <label for="nombre">Nombre completo</label>
-              <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez" />
-            </div>
-
-            <div class="form-row-2">
-              <div class="field">
-                <label for="telefono">Teléfono / WhatsApp</label>
-                <input type="tel" id="telefono" name="telefono" placeholder="+56 9 1234 5678" />
-              </div>
-              <div class="field">
-                <label for="ciudad">Ciudad / Región de despacho</label>
-                <input type="text" id="ciudad" name="ciudad" placeholder="Ej: Santiago / Concepción" />
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="field">
-                <label for="modalidad">Modalidad</label>
-                <select id="modalidad" name="modalidad">
-                  <option value="Kit Completo" data-total="690000">Kit Completo ($690.000 CLP)</option>
-                  <option value="Solo Hardware" data-total="490000">Solo Hardware ($490.000 CLP)</option>
-                  <option value="Solo SSD" data-total="100000">Solo SSD ($100.000 CLP)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="tipoPago">Tipo de pago</label>
-                <select id="tipoPago" name="tipoPago">
-                  <option value="Abono Reserva">Abono Reserva ($150.000 CLP)</option>
-                  <option value="Pago Total">Pago Total</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-actions">
-              <a href="#compatibilidad" class="btn btn-secondary btn-compat-trigger">
-                Ver compatibilidad
-              </a>
-              <button type="submit" class="btn btn-primary" id="btnReservarForm">
-                Reservar cupo
-              </button>
-            </div>
-          </form>
-
-          <div class="panel" id="panelComprobante">
-            <h3>Datos de transferencia y comprobante</h3>
-
-            <div class="bank-box">
-              <p><strong>Razón Social:</strong> EGMOTORS SpA</p>
-              <p><strong>RUT Sociedad:</strong> 78.397.179-8</p>
-              <p><strong>Banco:</strong> Banco Estado</p>
-              <p><strong>Tipo de cuenta:</strong> Cuenta Pro</p>
-              <p><strong>N° de cuenta:</strong> 52770736102</p>
-              <p id="montoAPagarTexto"><strong>Monto a transferir hoy:</strong> $150.000 CLP</p>
-            </div>
-
-            <div class="voucher-output" id="voucherBox">Selecciona tu modalidad y presiona "Reservar cupo" para generar tu código de pre-reserva y el mensaje listo para WhatsApp.</div>
-
-            <div class="form-actions" style="margin-top: 14px;">
-              <a id="whatsappLink" class="btn btn-whatsapp" href="https://wa.me/56979622440" target="_blank" rel="noopener noreferrer">
-                Enviar comprobante por WhatsApp
-              </a>
-              <button type="button" class="btn btn-ghost" id="btnCopiar">
-                Copiar resumen
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="faq">
-      <div class="container">
-        <div class="section-head">
-          <h2>Preguntas frecuentes</h2>
-          <p>Detalles operativos y técnicos claros antes de confirmar tu reserva en EGMotors.</p>
-        </div>
-
-        <div class="faq-grid">
-          <article class="faq-card">
-            <h3>¿Cuáles son los requisitos mínimos de computador para utilizar el programa ISTA-D?</h3>
-            <p>
-              Para ejecutar fluidamente el entorno ISTA-D incluido en el SSD sin cortes durante diagnóstico o codificación, tu notebook o PC debe cumplir al menos con estas especificaciones:
-            </p>
-            <ul class="faq-reqs">
-              <li><strong>Sistema operativo:</strong> Windows 10 o Windows 11 de 64 bits (arquitectura x64).</li>
-              <li><strong>Procesador:</strong> Intel Core i5 (o AMD equivalente) de 2,4 GHz o superior.</li>
-              <li><strong>Memoria RAM:</strong> Mínimo 8 GB (recomendado 16 GB para diagnóstico y programación estable).</li>
-              <li><strong>Puertos y conectividad:</strong> Puerto USB 3.0 libre para el SSD (o bahía SATA/NVMe interna) y puerto Ethernet RJ45 o Wi-Fi.</li>
-              <li><strong>Almacenamiento y entorno:</strong> Ejecutar directamente desde el SSD provisto sin alterar carpetas, controladores ni mezclar con otras versiones.</li>
-              <li><strong>Batería / alimentación:</strong> Notebook conectado a corriente o con batería en buen estado durante sesiones de servicio o codificación.</li>
+            <ul class="feature-list">
+              <li>Interfaz BMW ICOM NEXT WiFi (PCB calidad A+)</li>
+              <li>Cables OBD2, LAN RJ45 y conexión completa</li>
+              <li>Disco SSD con software ISTA+ / ISTA-P listo para iniciar</li>
+              <li>Cobertura vehículos BMW y MINI años 2005 a 2023</li>
+              <li>Prueba de comunicación real en mano antes del envío</li>
             </ul>
-          </article>
+          </div>
+          <button type="button" class="btn-select" onclick="seleccionarPlan('Escáner ICOM NEXT + Software ($690.000 CLP)')">
+            Reservar Escáner + Software
+          </button>
+        </div>
 
-          <article class="faq-card">
-            <h3>¿Qué años y modelos son compatibles con el escáner?</h3>
-            <p>
-              El equipo es compatible con modelos de 2005 a 2023 en todas las regiones (según el listado de años y chasis E/F/G cubiertos hasta 2023), con diagnósticos completos del sistema (incluyendo programación y codificación de la ECU), funciones como reinicio de airbag, EPB, SAS, BMS, TMPS y DPF, y conexión por cable Ethernet o Wi-Fi.
-            </p>
-          </article>
-
-          <article class="faq-card">
-            <h3>¿Puedo usar otra versión de software distinta a la del SSD?</h3>
-            <p>
-              No. El escáner funciona solo y exclusivamente con el software del SSD; no me responsabilizo ni cubre garantía por utilizar otra versión de software.
-            </p>
-          </article>
-
-          <article class="faq-card">
-            <h3>¿Cuándo se realiza el despacho o entrega del equipo?</h3>
-            <p>
-              Una vez que el equipo esté en mi poder y haya sido revisado y probado, me pongo en contacto para coordinar la entrega o el despacho. Además, si el producto llega defectuoso, se devuelve el 100% de la reserva.
-            </p>
-          </article>
-
-          <article class="faq-card">
-            <h3>¿Hacen envíos a todo Chile?</h3>
-            <p>
-              Sí, realizo despachos a todo Chile una vez que el equipo esté en mi poder y verificado, además de coordinación local.
-            </p>
-          </article>
-
-          <article class="faq-card">
-            <h3>¿Cómo se asegura el cupo de preventa?</h3>
-            <p>
-              El cupo queda registrado mediante transferencia bancaria a los datos indicados en la página y el envío del comprobante por WhatsApp con tu código de reserva.
-            </p>
-          </article>
+        <!-- Opción 2: Solo Escáner -->
+        <div class="plan-card">
+          <div>
+            <div class="plan-name">Solo Escáner ICOM NEXT</div>
+            <div class="plan-tag">Únicamente hardware (para talleres que ya poseen su disco SSD)</div>
+            <div class="price-box">
+              <div class="price-total">$590.000 <small>CLP</small></div>
+              <div class="price-split">Abono reserva: $150.000 CLP · Saldo contra revisión: $440.000 CLP</div>
+            </div>
+            <ul class="feature-list">
+              <li>Interfaz BMW ICOM NEXT WiFi (PCB calidad A+)</li>
+              <li>Cables OBD2 y cable de red LAN incluidos</li>
+              <li>No incluye disco SSD ni software</li>
+              <li>Funciona solo y exclusivamente con el software del SSD (2005–2023)</li>
+              <li>Verificación física y encendido en banco antes del envío</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-select" onclick="seleccionarPlan('Solo Escáner ICOM NEXT ($590.000 CLP)')">
+            Reservar Solo Escáner
+          </button>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <section style="padding-top: 10px;">
+    <div class="container">
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>1. Reserva con $150.000 CLP</h3>
+          <p>Aseguras tu unidad mediante transferencia a la cuenta empresa de <strong>EGMOTORS SpA</strong> y envías el comprobante por WhatsApp.</p>
+        </div>
+        <div class="info-card">
+          <h3>2. Verificación en Mano</h3>
+          <p>Al recibir la importación en Santiago, probamos el hardware y comunicación antes de solicitar el saldo o despachar.</p>
+        </div>
+        <div class="info-card">
+          <h3>3. Garantía Total de Devolución</h3>
+          <p>Si el equipo presenta fallas en la revisión previa en mano, se devuelve el <strong>100% de tu reserva</strong> sin descuentos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserva">
+    <div class="container">
+      <h2 class="section-title">Formulario de Reserva y Datos de Transferencia</h2>
+      <p class="section-desc">
+        Completa tus datos obligatorios para generar tu orden de reserva y enviarla junto al comprobante bancario.
+      </p>
+
+      <div class="form-wrapper">
+        <div class="bank-box">
+          <h4>Datos Oficiales para Transferencia de Reserva ($150.000 CLP)</h4>
+          <div class="bank-row"><span>Razón Social:</span><strong>EGMOTORS SpA</strong></div>
+          <div class="bank-row"><span>RUT Empresa:</span><strong>78.397.179-8</strong></div>
+          <div class="bank-row"><span>Banco:</span><strong>Banco Estado</strong></div>
+          <div class="bank-row"><span>Tipo de Cuenta:</span><strong>Cuenta Pro</strong></div>
+          <div class="bank-row"><span>Número de Cuenta:</span><strong id="num-cuenta">52770736102</strong></div>
+          <button type="button" class="btn-copy" onclick="copiarCuenta()">Copiar N° de Cuenta</button>
+          <span id="copy-msg" style="margin-left:10px; font-size:0.82rem; color:#4ade80; display:none;">¡Cuenta copiada!</span>
+        </div>
+
+        <form id="form-reserva" onsubmit="enviarWhatsApp(event)">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="modalidad">Modalidad seleccionada *</label>
+              <select id="modalidad" required>
+                <option value="Escáner ICOM NEXT + Software ($690.000 CLP)">Escáner ICOM NEXT + Software — $690.000 CLP (Abono $150.000)</option>
+                <option value="Solo Escáner ICOM NEXT ($590.000 CLP)">Solo Escáner ICOM NEXT — $590.000 CLP (Abono $150.000)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="nombre">Nombre completo *</label>
+              <input type="text" id="nombre" placeholder="Ej: Juan Pérez González" required />
+            </div>
+
+            <div class="form-group">
+              <label for="telefono">Teléfono / WhatsApp *</label>
+              <input type="tel" id="telefono" placeholder="Ej: +56 9 1234 5678" required />
+            </div>
+
+            <div class="form-group full">
+              <label for="correo">Correo electrónico *</label>
+              <input type="email" id="correo" placeholder="Ej: contacto@taller.cl" required />
+            </div>
+
+            <div class="form-group full">
+              <label for="direccion">Dirección completa y comuna/ciudad de despacho *</label>
+              <input type="text" id="direccion" placeholder="Calle, número, depto/local, comuna y ciudad (Despacho a todo Chile)" required />
+            </div>
+          </div>
+
+          <div class="flow-note">
+            <strong>Flujo de validación:</strong> 1) Envías este mensaje junto con tu comprobante de transferencia de $150.000 CLP &rarr; 2) Validamos el abono en cuenta bancaria &rarr; 3) Revisamos el equipo en mano &rarr; 4) Coordinamos saldo y despacho a todo Chile.
+          </div>
+
+          <button type="submit" class="btn-whatsapp">
+            Enviar Solicitud de Reserva por WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
 
   <footer>
     <div class="container">
-      EGMotors · Preventa Diagnóstico · Despachos a todo Chile tras revisión en mano
+      <p><strong>EGMOTORS SpA</strong> · RUT 78.397.179-8 · Taller Mecánico Automotriz y Diagnóstico Especializado · Santiago, Chile</p>
+      <p style="margin-top:6px;">Equipo ICOM NEXT funciona exclusivamente con software en disco SSD (cobertura modelos 2005–2023).</p>
     </div>
   </footer>
 
-  <!-- Modal Compatibilidad -->
-  <div class="modal-backdrop" id="compatModal" role="dialog" aria-modal="true" aria-labelledby="compatModalTitle">
-    <div class="modal-card">
-      <div class="modal-top">
-        <h3 id="compatModalTitle">Compatibilidad y funciones del escáner</h3>
-        <button type="button" class="close-btn" id="btnCerrarModal">Cerrar</button>
-      </div>
-      <ul class="compat-list">
-        <li><strong>Compatibilidad transfronteriza:</strong> Compatible con modelos de 2005 a 2023 en todas las regiones.</li>
-        <li><strong>Uso exclusivo con software del SSD:</strong> El escáner funciona solo y exclusivamente con el software del SSD; no me responsabilizo ni cubre garantía por utilizar otra versión de software.</li>
-        <li><strong>Diagnóstico integral:</strong> Ofrece diagnósticos completos del sistema, incluyendo programación y codificación de la ECU.</li>
-        <li><strong>Funciones avanzadas y conectividad:</strong> Incluye reinicio de airbag, EPB, SAS, BMS, TMPS, DPF y conexión por cable Ethernet o Wi-Fi.</li>
-      </ul>
-      <div class="form-actions" style="margin-top: 18px;">
-        <a href="#compatibilidad" class="btn btn-ghost" id="btnIrCompatSeccion">Ir al listado en la página</a>
-        <a href="#reserva" class="btn btn-primary" id="btnReservarDesdeModal">Reservar cupo</a>
-      </div>
-    </div>
-  </div>
-
   <script>
-    (function () {
-      const WHATSAPP_NUMBER = "56979622440";
-      let ultimoResumen = "";
+    function seleccionarPlan(valor) {
+      const select = document.getElementById("modalidad");
+      select.value = valor;
+      document.getElementById("reserva").scrollIntoView({ behavior: "smooth" });
+    }
 
-      function formatCLP(num) {
-        return "$" + Number(num).toLocaleString("es-CL") + " CLP";
-      }
-
-      function getMontoActual() {
-        const selectModalidad = document.getElementById("modalidad");
-        const selectTipoPago = document.getElementById("tipoPago");
-        if (!selectModalidad || !selectTipoPago) return 150000;
-        const total = Number(selectModalidad.options[selectModalidad.selectedIndex].dataset.total || 690000);
-        return selectTipoPago.value === "Abono Reserva" ? 150000 : total;
-      }
-
-      function syncCalculos() {
-        const monto = getMontoActual();
-        const montoEl = document.getElementById("montoAPagarTexto");
-        if (montoEl) {
-          montoEl.innerHTML = `<strong>Monto a transferir hoy:</strong> ${formatCLP(monto)}`;
-        }
-      }
-
-      function highlightSection(id) {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-        el.classList.add("section-highlight");
-        setTimeout(function () {
-          el.classList.remove("section-highlight");
-        }, 1400);
-      }
-
-      function openCompatModal() {
-        const modal = document.getElementById("compatModal");
-        if (modal) {
-          modal.classList.add("is-open");
-        }
-      }
-
-      function closeCompatModal() {
-        const modal = document.getElementById("compatModal");
-        if (modal) {
-          modal.classList.remove("is-open");
-        }
-      }
-
-      function generarResumenReserva(esBorrador) {
-        const nombreInput = document.getElementById("nombre");
-        const telefonoInput = document.getElementById("telefono");
-        const ciudadInput = document.getElementById("ciudad");
-        const modalidadSelect = document.getElementById("modalidad");
-        const tipoPagoSelect = document.getElementById("tipoPago");
-        const voucherBox = document.getElementById("voucherBox");
-        const waLink = document.getElementById("whatsappLink");
-
-        const nombre = (nombreInput && nombreInput.value.trim()) || "Por confirmar";
-        const telefono = (telefonoInput && telefonoInput.value.trim()) || "Por confirmar";
-        const ciudad = (ciudadInput && ciudadInput.value.trim()) || "Por confirmar";
-        const modalidad = modalidadSelect ? modalidadSelect.value : "Kit Completo";
-        const tipoPago = tipoPagoSelect ? tipoPagoSelect.value : "Abono Reserva";
-        const monto = getMontoActual();
-        const codigo = "EGM-" + Math.floor(1000 + Math.random() * 9000);
-
-        const resumen = [
-          `${esBorrador ? "Pre-cupo generado" : "Código de reserva"}: #${codigo}`,
-          "Marca: EGMotors",
-          `Cliente: ${nombre}`,
-          `Teléfono: ${telefono}`,
-          `Ciudad / Región: ${ciudad}`,
-          `Modalidad: ${modalidad}`,
-          `Tipo de pago: ${tipoPago}`,
-          `Monto a transferir: ${formatCLP(monto)}`,
-          "Transferir a: EGMOTORS SpA | RUT 78.397.179-8 | Banco Estado | Cuenta Pro 52770736102",
-          "Condición software: Funciona solo y exclusivamente con el software del SSD (hasta 2023; sin responsabilidad ni garantía por otra versión).",
-          "Proceso: 1) Envío comprobante para validar depósito en cuenta. 2) Una vez que el equipo esté en mi poder, revisado y probado, coordino el despacho a todo Chile (si llega defectuoso en revisión, se devuelve el 100% de la reserva)."
-        ].join("\n");
-
-        ultimoResumen = resumen;
-        if (voucherBox) {
-          voucherBox.textContent = resumen;
-        }
-        if (waLink) {
-          const mensajeWA = encodeURIComponent(
-            `Hola, generé mi pre-reserva en EGMotors:\n\n${resumen}\n\nAdjunto comprobante de transferencia.`
-          );
-          waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${mensajeWA}`;
-        }
-      }
-
-      document.addEventListener("DOMContentLoaded", function () {
-        syncCalculos();
-
-        document.querySelectorAll("#btnCompatHero, .btn-compat-trigger").forEach(function (btn) {
-          btn.addEventListener("click", function (e) {
-            e.preventDefault();
-            openCompatModal();
-          });
-        });
-
-        const btnCerrarModal = document.getElementById("btnCerrarModal");
-        if (btnCerrarModal) {
-          btnCerrarModal.addEventListener("click", closeCompatModal);
-        }
-
-        const btnIrCompatSeccion = document.getElementById("btnIrCompatSeccion");
-        if (btnIrCompatSeccion) {
-          btnIrCompatSeccion.addEventListener("click", function (e) {
-            e.preventDefault();
-            closeCompatModal();
-            highlightSection("compatibilidad");
-          });
-        }
-
-        const btnReservarDesdeModal = document.getElementById("btnReservarDesdeModal");
-        if (btnReservarDesdeModal) {
-          btnReservarDesdeModal.addEventListener("click", function (e) {
-            e.preventDefault();
-            closeCompatModal();
-            generarResumenReserva(true);
-            highlightSection("reserva");
-          });
-        }
-
-        const modal = document.getElementById("compatModal");
-        if (modal) {
-          modal.addEventListener("click", function (e) {
-            if (e.target === modal) closeCompatModal();
-          });
-        }
-
-        document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape") closeCompatModal();
-        });
-
-        const btnReservarHero = document.getElementById("btnReservarHero");
-        if (btnReservarHero) {
-          btnReservarHero.addEventListener("click", function (e) {
-            e.preventDefault();
-            generarResumenReserva(true);
-            highlightSection("reserva");
-          });
-        }
-
-        document.querySelectorAll("[data-plan]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            const plan = btn.getAttribute("data-plan");
-            const selectModalidad = document.getElementById("modalidad");
-            if (selectModalidad) {
-              for (let i = 0; i < selectModalidad.options.length; i++) {
-                if (selectModalidad.options[i].value === plan) {
-                  selectModalidad.selectedIndex = i;
-                  break;
-                }
-              }
-            }
-            syncCalculos();
-            generarResumenReserva(true);
-            highlightSection("reserva");
-          });
-        });
-
-        const modalidadSelect = document.getElementById("modalidad");
-        const tipoPagoSelect = document.getElementById("tipoPago");
-        if (modalidadSelect) modalidadSelect.addEventListener("change", syncCalculos);
-        if (tipoPagoSelect) tipoPagoSelect.addEventListener("change", syncCalculos);
-
-        const reservaForm = document.getElementById("reservaForm");
-        if (reservaForm) {
-          reservaForm.addEventListener("submit", function (e) {
-            e.preventDefault();
-            generarResumenReserva(false);
-            const panel = document.getElementById("panelComprobante");
-            if (panel) {
-              panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-            }
-          });
-        }
-
-        const btnCopiar = document.getElementById("btnCopiar");
-        if (btnCopiar) {
-          btnCopiar.addEventListener("click", function () {
-            const voucherBox = document.getElementById("voucherBox");
-            const texto = ultimoResumen || (voucherBox ? voucherBox.textContent : "");
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(texto).then(function () {
-                alert("Resumen copiado al portapapeles.");
-              }).catch(function () {
-                alert("No se pudo copiar automáticamente; puedes seleccionar el texto del comprobante.");
-              });
-            }
-          });
-        }
+    function copiarCuenta() {
+      const cuenta = document.getElementById("num-cuenta").innerText;
+      navigator.clipboard.writeText(cuenta).then(() => {
+        const msg = document.getElementById("copy-msg");
+        msg.style.display = "inline";
+        setTimeout(() => { msg.style.display = "none"; }, 2500);
       });
-    })();
+    }
+
+    function enviarWhatsApp(e) {
+      e.preventDefault();
+
+      const modalidad = document.getElementById("modalidad").value;
+      const nombre = document.getElementById("nombre").value.trim();
+      const telefono = document.getElementById("telefono").value.trim();
+      const correo = document.getElementById("correo").value.trim();
+      const direccion = document.getElementById("direccion").value.trim();
+
+      const mensaje =
+        `Hola EGMotors, quiero confirmar mi reserva de preventa BMW ICOM NEXT:\n\n` +
+        `• Modalidad: ${modalidad}\n` +
+        `• Abono reserva: $150.000 CLP\n` +
+        `• Nombre: ${nombre}\n` +
+        `• Teléfono: ${telefono}\n` +
+        `• Correo: ${correo}\n` +
+        `• Dirección de despacho: ${direccion}\n\n` +
+        `Adjunto mi comprobante de transferencia a EGMOTORS SpA para validación en banco y posterior revisión en mano antes del despacho.`;
+
+      const numeroWhatsApp = "56979622440";
+      const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank");
+    }
   </script>
+
 </body>
 </html>

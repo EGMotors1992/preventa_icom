@@ -429,4 +429,378 @@
       flex-wrap: wrap;
       gap: 8px;
       padding: 5px 0;
-      border-bottom: 1px dashed rgba(255, 255, 25
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+    }
+
+    .bank-line:last-of-type {
+      border-bottom: none;
+    }
+
+    .btn-copy {
+      margin-top: 10px;
+      background: #1b2230;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 14px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #e5e7eb;
+    }
+
+    .field input,
+    .field select {
+      background: #090c11;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9px;
+      padding: 11px 13px;
+      color: #ffffff;
+      font-size: 0.95rem;
+      width: 100%;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+
+    .steps-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .btn-wa {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 10px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .btn-wa:hover {
+      opacity: 0.93;
+    }
+
+    footer {
+      padding: 28px 0 38px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        gap: 12px;
+        font-size: 0.84rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="nav-brand">
+        <img
+          src="logo-egmotors.png"
+          alt="EG Motors"
+          onerror="this.style.display='none'; document.getElementById('nav-txt').style.display='inline';"
+        />
+        <span id="nav-txt" style="display:none;">EG<span style="color:#e11d48;">MOTORS</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#modalidades">Modalidades</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#faq">Preguntas</a>
+        <a href="#reserva" class="nav-cta">Reservar</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-logo-box">
+        <img
+          src="logo-egmotors.png"
+          alt="EG Motors - Taller Mecánico Automotriz"
+          onerror="this.style.display='none'; document.getElementById('hero-txt').style.display='block';"
+        />
+        <div id="hero-txt" class="hero-logo-fallback" style="display:none;">
+          EG<span>MOTORS</span>
+        </div>
+      </div>
+
+      <span class="pill-tag">Preventa Oficial Chile · Cupos Limitados</span>
+      <h1>Interfaz de Diagnóstico <span>BMW ICOM NEXT WiFi</span></h1>
+      <p class="hero-desc">
+        Unidad versión Placa A+ para diagnóstico, codificación y programación avanzada BMW / MINI (cobertura 2005–2023). Verificación física en mano en Santiago antes del despacho a todo Chile.
+      </p>
+
+      <div class="hero-highlights">
+        <div class="highlight-chip">Abono reserva: <strong>$150.000 CLP</strong></div>
+        <div class="highlight-chip"><strong>Revisión en mano</strong> antes del envío</div>
+        <div class="highlight-chip"><strong>100% devolución</strong> si falla en prueba</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="modalidades">
+    <div class="container">
+      <div class="section-header">
+        <h2>Modalidades Disponibles</h2>
+        <p>
+          Selecciona el formato que necesitas. Por el momento no se vende el software por separado; el escáner funciona solo y exclusivamente con el software del SSD.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="card-plan featured">
+          <div>
+            <div class="plan-kicker kicker-red">Más Solicitado</div>
+            <h3 class="plan-title">Escáner ICOM NEXT + Software</h3>
+            <p class="plan-sub">Kit completo con interfaz WiFi Placa A+ y SSD configurado</p>
+            <div class="plan-price">$690.000 CLP</div>
+            <div class="plan-abono">Abono reserva: $150.000 CLP · Saldo: $540.000 CLP</div>
+            <ul class="plan-list">
+              <li>✓ Interfaz BMW ICOM NEXT WiFi (PCB calidad A+)</li>
+              <li>✓ Cables OBD2, LAN y accesorios incluidos</li>
+              <li>✓ Disco SSD configurado (ISTA+ / ISTA-P, cobertura 2005–2023)</li>
+              <li>✓ Opera solo y exclusivamente con el software del SSD</li>
+              <li>✓ Verificación previa en mano antes del despacho a todo Chile</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-plan btn-red" onclick="seleccionarModalidad('Escáner ICOM NEXT + Software ($690.000 CLP)')">
+            Seleccionar Escáner + Software
+          </button>
+        </div>
+
+        <div class="card-plan">
+          <div>
+            <div class="plan-kicker kicker-blue">Solo Hardware</div>
+            <h3 class="plan-title">Solo Escáner ICOM NEXT</h3>
+            <p class="plan-sub">Únicamente el cabezal e interfaz (para talleres con su propio SSD)</p>
+            <div class="plan-price">$590.000 CLP</div>
+            <div class="plan-abono">Abono reserva: $150.000 CLP · Saldo: $440.000 CLP</div>
+            <ul class="plan-list">
+              <li>✓ Interfaz BMW ICOM NEXT WiFi (PCB calidad A+)</li>
+              <li>✓ Cables OBD2 y red LAN incluidos</li>
+              <li>✓ No incluye disco SSD ni software</li>
+              <li>✓ Funciona solo y exclusivamente con el software del SSD (2005–2023)</li>
+              <li>✓ Revisión física previa en mano antes del despacho a todo Chile</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-plan btn-dark" onclick="seleccionarModalidad('Solo Escáner ICOM NEXT ($590.000 CLP)')">
+            Seleccionar Solo Escáner
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="beneficios">
+    <div class="container">
+      <div class="section-header">
+        <h2>Beneficios y Respaldo de Compra</h2>
+        <p>Compra estructurada con respaldo empresarial y validación física antes de despachar.</p>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <h3>Revisión en Mano Previa</h3>
+          <p>Al llegar el lote a Santiago, revisamos físicamente el equipo antes de coordinar el pago del saldo y el envío a todo Chile.</p>
+        </div>
+        <div class="benefit-card">
+          <h3>Devolución del 100% de la Reserva</h3>
+          <p>Si el producto llega defectuoso durante nuestra revisión previa en mano, te devolvemos el 100% del abono de $150.000 CLP.</p>
+        </div>
+        <div class="benefit-card">
+          <h3>Cobertura Profesional 2005–2023</h3>
+          <p>Orientado a diagnóstico, lectura de fallas, codificación y programación en modelos compatibles BMW y MINI de ese rango de años.</p>
+        </div>
+        <div class="benefit-card">
+          <h3>Despacho a Todo Chile</h3>
+          <p>Coordinación de envío a regiones y Santiago una vez validado el equipo y confirmado el cierre de la operación.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2>Preguntas Frecuentes</h2>
+        <p>Detalles clave antes de realizar tu reserva con EGMOTORS SpA.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>¿Se vende el software o SSD por separado?</summary>
+          <p>No por el momento. Actualmente las únicas modalidades disponibles son <strong>Escáner ICOM NEXT + Software ($690.000 CLP)</strong> y <strong>Solo Escáner ICOM NEXT ($590.000 CLP)</strong>.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Con qué software funciona el escáner ICOM NEXT?</summary>
+          <p>El escáner funciona <strong>solo y exclusivamente con el software del SSD</strong> (entorno configurado con cobertura estimada 2005–2023).</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Cómo funciona la reserva de $150.000 CLP y qué pasa si viene defectuoso?</summary>
+          <p>Reservas tu cupo transfiriendo <strong>$150.000 CLP</strong> a la cuenta de <strong>EGMOTORS SpA</strong>. Si el equipo llega defectuoso en la revisión previa en mano, se realiza la <strong>devolución del 100% de la reserva</strong>.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Cuándo se paga el saldo restante y cómo se hace el despacho?</summary>
+          <p>Tras validar el comprobante en banco y realizar la revisión en mano al llegar la importación, se coordina el saldo correspondiente y el <strong>despacho a todo Chile</strong>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserva">
+    <div class="container">
+      <div class="section-header">
+        <h2>Reserva tu Unidad</h2>
+        <p>Completa tus datos obligatorios y envía el mensaje por WhatsApp junto con tu comprobante de transferencia.</p>
+      </div>
+
+      <div class="reserva-box">
+        <div class="bank-card">
+          <h3>Datos de Transferencia — Abono Reserva $150.000 CLP</h3>
+          <div class="bank-line"><span>Razón Social:</span><strong>EGMOTORS SpA</strong></div>
+          <div class="bank-line"><span>RUT:</span><strong>78.397.179-8</strong></div>
+          <div class="bank-line"><span>Banco:</span><strong>Banco Estado</strong></div>
+          <div class="bank-line"><span>Tipo de Cuenta:</span><strong>Cuenta Pro</strong></div>
+          <div class="bank-line"><span>Número de Cuenta:</span><strong id="cuenta-numero">52770736102</strong></div>
+          <button type="button" class="btn-copy" onclick="copiarNumeroCuenta()">Copiar N° de Cuenta</button>
+          <span id="copiado-aviso" style="display:none; margin-left:10px; color:#4ade80; font-size:0.82rem;">Copiado al portapapeles</span>
+        </div>
+
+        <form id="form-reserva" onsubmit="enviarReservaWhatsApp(event)">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="modalidad">Modalidad de preventa *</label>
+              <select id="modalidad" required>
+                <option value="Escáner ICOM NEXT + Software ($690.000 CLP)">Escáner ICOM NEXT + Software — $690.000 CLP (Abono $150.000 CLP)</option>
+                <option value="Solo Escáner ICOM NEXT ($590.000 CLP)">Solo Escáner ICOM NEXT — $590.000 CLP (Abono $150.000 CLP)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="nombre">Nombre completo *</label>
+              <input type="text" id="nombre" placeholder="Tu nombre y apellido" required />
+            </div>
+
+            <div class="field">
+              <label for="telefono">Teléfono / WhatsApp *</label>
+              <input type="tel" id="telefono" placeholder="+56 9 1234 5678" required />
+            </div>
+
+            <div class="field full">
+              <label for="correo">Correo electrónico *</label>
+              <input type="email" id="correo" placeholder="correo@ejemplo.cl" required />
+            </div>
+
+            <div class="field full">
+              <label for="direccion">Dirección de despacho (calle, número, comuna y región) *</label>
+              <input type="text" id="direccion" placeholder="Dirección completa para despacho a todo Chile" required />
+            </div>
+          </div>
+
+          <div class="steps-box">
+            <strong>Flujo de compra:</strong> Comprobante de transferencia ($150.000 CLP) &rarr; Validación en banco &rarr; Revisión en mano &rarr; Despacho a todo Chile (100% devolución de reserva si llega defectuoso en esa revisión).
+          </div>
+
+          <button type="submit" class="btn-wa">
+            Enviar Reserva por WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>EGMOTORS SpA</strong> · RUT 78.397.179-8 · Banco Estado Cuenta Pro N° 52770736102 · Santiago, Chile</p>
+      <p style="margin-top:6px;">El escáner funciona solo y exclusivamente con el software del SSD (cobertura 2005–2023).</p>
+    </div>
+  </footer>
+
+  <script>
+    function seleccionarModalidad(valor) {
+      const sel = document.getElementById("modalidad");
+      sel.value = valor;
+      document.getElementById("reserva").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function copiarNumeroCuenta() {
+      const cuenta = document.getElementById("cuenta-numero").innerText.trim();
+      navigator.clipboard.writeText(cuenta).then(() => {
+        const aviso = document.getElementById("copiado-aviso");
+        aviso.style.display = "inline";
+        setTimeout(() => { aviso.style.display = "none"; }, 2400);
+      });
+    }
+
+    function enviarReservaWhatsApp(event) {
+      event.preventDefault();
+
+      const modalidad = document.getElementById("modalidad").value;
+      const nombre = document.getElementById("nombre").value.trim();
+      const telefono = document.getElementById("telefono").value.trim();
+      const correo = document.getElementById("correo").value.trim();
+      const direccion = document.getElementById("direccion").value.trim();
+
+      const texto =
+        `Hola EGMotors, envío los datos de mi reserva de preventa BMW ICOM NEXT:\n\n` +
+        `• Modalidad: ${modalidad}\n` +
+        `• Abono reserva: $150.000 CLP\n` +
+        `• Nombre: ${nombre}\n` +
+        `• Teléfono: ${telefono}\n` +
+        `• Correo: ${correo}\n` +
+        `• Dirección de despacho: ${direccion}\n\n` +
+        `Adjunto mi comprobante de transferencia a EGMOTORS SpA para validación en banco y posterior revisión en mano antes del despacho.`;
+
+      const fonoDestino = "56979622440";
+      const url = `https://wa.me/${fonoDestino}?text=${encodeURIComponent(texto)}`;
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>
